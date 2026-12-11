@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $r$, define the Pascalian polynomial by\n\n$$\nP_r(z)=\\sum_{j=0}^{r}\\binom{r}{\\left\\lfloor(r-j)/2\\right\\rfloor}z^{r-j}.\n$$",
+      "id": "polynomial-definition",
+      "lean_fragment": "let pascalian (r : ℕ) (z : ℂ) : ℂ :=\n    Finset.sum (Finset.range (r + 1)) (fun j =>\n      (↑(Nat.choose r ((r - j) / 2)) : ℂ) * z ^ (r - j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $n,k\\in\\mathbb{N}$ with $1\\le k\\le n$ and all $z\\in\\mathbb{C}$, the implication below holds.",
+      "id": "index-range",
+      "lean_fragment": "∀ (n k : ℕ), 1 ≤ k → k ≤ n →\n    ∀ z : ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl(P_n(z)=0 \\land P_{n-k}(z)=0\\bigr)\\Longrightarrow z=-1.\n$$",
+      "id": "common-root-implication",
+      "lean_fragment": "pascalian n z = 0 → pascalian (n - k) z = 0 → z = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trivial root is $-1$, which occurs exactly at odd indices. The definition includes $P_0(z)=1$.",
+      "id": "trivial-root-and-zero-index",
+      "lean_fragment": "let pascalian (r : ℕ) (z : ℂ) : ℂ :=\n    Finset.sum (Finset.range (r + 1)) (fun j =>\n      (↑(Nat.choose r ((r - j) / 2)) : ℂ) * z ^ (r - j))\n  ∀ (n k : ℕ), 1 ≤ k → k ≤ n →\n    ∀ z : ℂ, pascalian n z = 0 → pascalian (n - k) z = 0 → z = -1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd0ecaa8a10285464e671141dbf9dd7263c97c48",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the full common-root conjecture over the complex numbers using the original binomial coefficients and all allowed gaps, including the endpoint with smaller index zero.",
+      "credit": "Owen Levens defined the family, posed the conjecture, and proved the cases of consecutive indices and indices two apart in the same paper.",
+      "motivation": "Levens established results for consecutive indices and for indices two apart, then asked whether two distinct Pascalian polynomials can share a complex root other than negative one.",
+      "statement": "For each nonnegative integer $r$, define the Pascalian polynomial by\n\n$$\nP_r(z)=\\sum_{j=0}^{r}\\binom{r}{\\left\\lfloor(r-j)/2\\right\\rfloor}z^{r-j}.\n$$\n\nProve or disprove the following conjecture. For all $n,k\\in\\mathbb{N}$ with $1\\le k\\le n$ and all $z\\in\\mathbb{C}$, the implication below holds.\n\n$$\n\\bigl(P_n(z)=0 \\land P_{n-k}(z)=0\\bigr)\\Longrightarrow z=-1.\n$$",
+      "title": "Levens’s conjecture on common roots of Pascalian polynomials"
+    },
+    "zh": {
+      "contribution": "冻结目标在复数域完整表达共同根猜想，保留原文的二项式系数规则和全部允许的下标差，包括较小下标为零的端点。",
+      "credit": "欧文·莱文斯定义这一族多项式并提出猜想。他在同一篇论文中证明了下标相邻和相差二的情形。",
+      "motivation": "论文已处理下标相邻和相差二的情形，进而询问不同下标的帕斯卡型多项式是否可能有负一以外的共同复根。",
+      "statement": "对每个非负整数 $r$，帕斯卡型多项式定义如下。\n\n$$\nP_r(z)=\\sum_{j=0}^{r}\\binom{r}{\\left\\lfloor(r-j)/2\\right\\rfloor}z^{r-j}.\n$$\n\n证明或否证下述猜想。对任意满足 $1\\le k\\le n$ 的自然数 $n,k$ 和任意 $z\\in\\mathbb{C}$，有下述蕴含关系。\n\n$$\n\\bigl(P_n(z)=0 \\land P_{n-k}(z)=0\\bigr)\\Longrightarrow z=-1.\n$$",
+      "title": "Levens 关于帕斯卡型多项式共同根的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-221249-EBFB-PascalianPolynomialsHaveNoNontrivialCommonRoots",
+  "review_scope": {
+    "boundary_cases": "The bounds include the adjacent case, the gap of two where allowed and the endpoint with smaller index zero. A larger index of zero admits no positive gap.",
+    "correspondence": {
+      "conclusion": "Every common complex zero equals negative one, the root designated trivial by Levens.",
+      "correspondence": "Order two distinct indices and subtract the smaller from the larger to obtain the positive gap. Conversely, an admissible gap gives a distinct smaller index by natural subtraction.",
+      "definitions": "The source chooses from the family index with lower binomial argument the floor of half the difference from the summation index. Lean embeds these coefficients in the complex field and uses the same exponents.",
+      "hypotheses": "The larger index and its gap are natural numbers. The gap is at least one and at most the larger index. The two evaluations must vanish at the same complex argument.",
+      "reviewer": "site-review-0f6lksdfof_U730b2nlaPxD4LJuJZZS_iCN0NKz_zR4",
+      "scope": "The obligation covers all admissible gaps and parity combinations of Pascalian polynomials as stated in Conjecture Four dot Four of the first arXiv version.",
+      "source_statement": "Levens’s Conjecture Four dot Four says that Pascalian polynomials with a positive difference of indices have no common nontrivial complex roots. The first question of Section Seven asks the same question for distinct indices."
+    },
+    "dependencies": "The expression uses Mathlib for natural arithmetic, binomial coefficients, finite sums and complex arithmetic. The source supplies the polynomial definition and identifies the trivial root.",
+    "domains": "The family index, gap and summation index are natural numbers. The polynomial argument is complex and the natural binomial coefficients are embedded in the complex field.",
+    "nonvacuity": "The pair with indices five and one has a common zero at negative one by the odd-index factorization. Its gap is four.",
+    "preparer": "site-publication-cd0ecaa8a10285464e671141dbf9dd7263c97c48",
+    "reviewer": "site-review-0f6lksdfof_U730b2nlaPxD4LJuJZZS_iCN0NKz_zR4",
+    "source_sha256": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d",
+    "target_digest": "32cd4c83660312caa88d09e015271ee334ca550d6950c54afa1938e06357e22d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Owen Levens"
+    ],
+    "locator": "Section Four, subsection One, Conjecture Four dot Four, page thirteen. Section Seven, first question, page twenty.",
+    "path": "README.md",
+    "prior_credit": "Owen Levens introduced the polynomial family in Section One and posed this conjecture. He proved the consecutive case after Proposition Three dot Two and the case of an index difference of two in Corollary Four dot Three.",
+    "revision": "cd0ecaa8a10285464e671141dbf9dd7263c97c48",
+    "sha256": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d"
+  },
+  "source_digest": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d",
+  "sources": {
+    "README.md": {
+      "sha256": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let pascalian (r : ℕ) (z : ℂ) : ℂ :=\n    Finset.sum (Finset.range (r + 1)) (fun j =>\n      (↑(Nat.choose r ((r - j) / 2)) : ℂ) * z ^ (r - j))\n  ∀ (n k : ℕ), 1 ≤ k → k ≤ n →\n    ∀ z : ℂ, pascalian n z = 0 → pascalian (n - k) z = 0 → z = -1\n",
+    "state": "preparing",
+    "target_digest": "32cd4c83660312caa88d09e015271ee334ca550d6950c54afa1938e06357e22d"
+  },
+  "target_id": "proposition"
+}

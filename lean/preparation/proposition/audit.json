@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The last term has exponent zero. At family index zero it is the only term and its coefficient is one.",
+      "clause": "polynomial-definition",
+      "conclusion": "The Lean sum uses the prescribed binomial coefficient and the same power of the argument in every term, giving the same polynomial evaluation.",
+      "definitions": "The source binomial coefficient takes the family index as its upper argument and the floor of half the index difference as its lower argument. Lean uses natural division by two and casts the coefficient to the complex field.",
+      "dependencies": "The definition uses Mathlib finite sums, natural binomial coefficients, the natural cast into the complex field, and complex powers with natural exponents.",
+      "hypotheses": "The range of summation bounds the summation index by the family index, so natural subtraction agrees with the ordinary nonnegative difference throughout the sum.",
+      "nonvacuity": "At family index one the two terms give the variable plus one, which vanishes at the trivial root.",
+      "quantifiers": "The evaluation is defined for every natural family index and every complex argument. The finite sum runs over every natural index up to and including the family index.",
+      "scope_and_credit": "Levens gives this coefficient convention and the polynomial definition in Section One. Both evaluations in the frozen target use that one definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A larger index of zero permits no gap. The least gap gives consecutive indices and the greatest gap gives smaller index zero.",
+      "clause": "index-range",
+      "conclusion": "The same common-root implication applies to every admissible pair of indices and every complex argument.",
+      "definitions": "The second index is the larger index less the gap. The upper bound ensures this subtraction is the ordinary nonnegative difference.",
+      "dependencies": "The quantifier correspondence uses natural arithmetic. Ordering any two distinct natural indices and taking their difference recovers the positive gap in the first question of Section Seven.",
+      "hypotheses": "The gap is at least one and at most the larger index. These are exactly the two inequalities in the target and they allow all parity combinations.",
+      "nonvacuity": "For instance, larger index five and gap four are admissible and produce the distinct odd indices five and one.",
+      "quantifiers": "The larger index and the gap are universally quantified natural numbers. The argument is an arbitrary complex number for each admissible pair.",
+      "scope_and_credit": "Levens explicitly gives the inclusive bounds in Conjecture Four dot Four. The distinct-index wording in Section Seven describes the same pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A common trivial root is permitted at two odd indices. A pair containing an even index cannot have that root in common, but it is still in the quantified range.",
+      "clause": "common-root-implication",
+      "conclusion": "The argument equals negative one whenever it is a common zero. This is equivalent to forbidding a shared zero other than the trivial root.",
+      "definitions": "Both equalities evaluate the Pascalian polynomial at the same argument, first with the larger index and then with the smaller index. The exception is negative one.",
+      "dependencies": "The implication uses the complex evaluations of the defined family. The consecutive case and the gap-of-two result provide instances of the conjecture.",
+      "hypotheses": "The conjunction in the manuscript consists of two equalities to complex zero. Successive Lean implications require both equalities for an application of the conclusion.",
+      "nonvacuity": "The members at indices five and one both vanish at negative one, so the two zero hypotheses can hold for an admissible pair.",
+      "quantifiers": "The implication is universal over complex arguments for every larger index and gap that meet the two inequalities.",
+      "scope_and_credit": "This is Levens’s conjecture on common roots on page thirteen. The partial results for gaps one and two are due to the same author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the maximal gap the smaller-index evaluation is the constant one, which rules out the premise of a common zero for that pair.",
+      "clause": "trivial-root-and-zero-index",
+      "conclusion": "The final complex equality names the designated trivial root. The zero-index identity is the boundary evaluation of the same Lean polynomial definition.",
+      "definitions": "Section Four defines the trivial root as negative one. Setting the family index to zero leaves one summand with coefficient one and exponent zero.",
+      "dependencies": "The parity fact is given at the start of Section Four subsection One and in Lemma Four dot Five. The zero-index identity follows from the definition on page one.",
+      "hypotheses": "The manuscript supplies both facts as context. The Lean implication uses the gap bounds and the two common-zero hypotheses.",
+      "nonvacuity": "The pair with indices five and one has a common zero at negative one by the paper’s statement for odd indices.",
+      "quantifiers": "The parity description concerns every natural family index. The zero-index identity concerns every complex argument at that one index.",
+      "scope_and_credit": "Both facts explain Levens’s terminology and the endpoint. The proof obligation remains the complete common-root conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e49665291837b37613bbe2c21655ef70a476eaaa2d56c75fefda4055aabf2808",
+  "repository": "lean4human/L4H-20261211-221249-EBFB-PascalianPolynomialsHaveNoNontrivialCommonRoots",
+  "reviewer_operation": "site-review-0f6lksdfof_U730b2nlaPxD4LJuJZZS_iCN0NKz_zR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript specifies the complete polynomial definition, quantifies every admissible pair and every complex argument, and forbids every common zero other than the trivial root. Section One gives the coefficients, Section Four names that root, and Conjecture Four dot Four gives the full index range. The first question of Section Seven becomes the same conjecture after ordering the two distinct indices. The endpoint with smaller index zero and the partial cases fit within the quantified range.",
+  "source_digest": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d",
+  "target_id": "proposition"
+}
