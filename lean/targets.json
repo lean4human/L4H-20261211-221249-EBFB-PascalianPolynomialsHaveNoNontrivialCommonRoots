@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-221249-EBFB-PascalianPolynomialsHaveNoNontrivialCommonRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $r$, define the Pascalian polynomial by\n\n$$\nP_r(z)=\\sum_{j=0}^{r}\\binom{r}{\\left\\lfloor(r-j)/2\\right\\rfloor}z^{r-j}.\n$$\n\nProve or disprove the following conjecture. For all $n,k\\in\\mathbb{N}$ with $1\\le k\\le n$ and all $z\\in\\mathbb{C}$, the implication below holds.\n\n$$\n\\bigl(P_n(z)=0 \\land P_{n-k}(z)=0\\bigr)\\Longrightarrow z=-1.\n$$",
+          "title": "Levens’s conjecture on common roots of Pascalian polynomials",
+          "value": "The conjecture asks whether distinct members of the Pascalian family ever share a complex zero other than the trivial root."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $r$，帕斯卡型多项式定义如下。\n\n$$\nP_r(z)=\\sum_{j=0}^{r}\\binom{r}{\\left\\lfloor(r-j)/2\\right\\rfloor}z^{r-j}.\n$$\n\n证明或否证下述猜想。对任意满足 $1\\le k\\le n$ 的自然数 $n,k$ 和任意 $z\\in\\mathbb{C}$，有下述蕴含关系。\n\n$$\n\\bigl(P_n(z)=0 \\land P_{n-k}(z)=0\\bigr)\\Longrightarrow z=-1.\n$$",
+          "title": "Levens 关于帕斯卡型多项式共同根的猜想",
+          "value": "这一猜想询问不同下标的帕斯卡型多项式是否可能在平凡根之外还有共同复根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Owen Levens"
+        ],
+        "locator": "Section Four, subsection One, Conjecture Four dot Four, page thirteen. Section Seven, first question, page twenty.",
+        "path": "README.md",
+        "prior_credit": "Owen Levens introduced the polynomial family in Section One and posed this conjecture. He proved the consecutive case after Proposition Three dot Two and the case of an index difference of two in Corollary Four dot Three.",
+        "revision": "cd0ecaa8a10285464e671141dbf9dd7263c97c48",
+        "sha256": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d"
+      },
+      "state": "preparing",
+      "target_digest": "32cd4c83660312caa88d09e015271ee334ca550d6950c54afa1938e06357e22d"
+    }
+  }
 }
