@@ -24,6 +24,30 @@
           "value": "这一猜想询问不同下标的帕斯卡型多项式是否可能在平凡根之外还有共同复根。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds include the adjacent case, the gap of two where allowed and the endpoint with smaller index zero. A larger index of zero admits no positive gap.",
+        "correspondence": {
+          "conclusion": "Every common complex zero equals negative one, the root designated trivial by Levens.",
+          "correspondence": "Order two distinct indices and subtract the smaller from the larger to obtain the positive gap. Conversely, an admissible gap gives a distinct smaller index by natural subtraction.",
+          "definitions": "The source chooses from the family index with lower binomial argument the floor of half the difference from the summation index. Lean embeds these coefficients in the complex field and uses the same exponents.",
+          "hypotheses": "The larger index and its gap are natural numbers. The gap is at least one and at most the larger index. The two evaluations must vanish at the same complex argument.",
+          "reviewer": "site-review-0f6lksdfof_U730b2nlaPxD4LJuJZZS_iCN0NKz_zR4",
+          "scope": "The obligation covers all admissible gaps and parity combinations of Pascalian polynomials as stated in Conjecture Four dot Four of the first arXiv version.",
+          "source_statement": "Levens’s Conjecture Four dot Four says that Pascalian polynomials with a positive difference of indices have no common nontrivial complex roots. The first question of Section Seven asks the same question for distinct indices."
+        },
+        "dependencies": "The expression uses Mathlib for natural arithmetic, binomial coefficients, finite sums and complex arithmetic. The source supplies the polynomial definition and identifies the trivial root.",
+        "domains": "The family index, gap and summation index are natural numbers. The polynomial argument is complex and the natural binomial coefficients are embedded in the complex field.",
+        "evidence": {
+          "audit_sha256": "0c897bde643070b96fd299f7f6791916a47671dbef8f9b9e3b71194e72c426c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e49665291837b37613bbe2c21655ef70a476eaaa2d56c75fefda4055aabf2808"
+        },
+        "nonvacuity": "The pair with indices five and one has a common zero at negative one by the odd-index factorization. Its gap is four.",
+        "preparer": "site-publication-cd0ecaa8a10285464e671141dbf9dd7263c97c48",
+        "reviewer": "site-review-0f6lksdfof_U730b2nlaPxD4LJuJZZS_iCN0NKz_zR4",
+        "source_sha256": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d",
+        "target_digest": "32cd4c83660312caa88d09e015271ee334ca550d6950c54afa1938e06357e22d"
+      },
       "source": {
         "authors": [
           "Owen Levens"
@@ -34,7 +58,7 @@
         "revision": "cd0ecaa8a10285464e671141dbf9dd7263c97c48",
         "sha256": "ed1d1a1faedeeed1c4dbc34354663ac889c58ef4a9b0cff5e42495c0a92d577d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32cd4c83660312caa88d09e015271ee334ca550d6950c54afa1938e06357e22d"
     }
   }
